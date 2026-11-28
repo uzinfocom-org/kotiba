@@ -46,6 +46,24 @@
       "username": "dyrbk",
       "frId": 41,
       "role": "contributor"
+    },
+    {
+      "login": "anixne",
+      "username": "anixne",
+      "frId": 46,
+      "role": "contributor"
+    },
+    {
+      "login": "let_rec",
+      "username": "let_rec",
+      "frId": 13,
+      "role": "contributor"
+    },
+    {
+      "login": "msft",
+      "username": "msft",
+      "frId": 36,
+      "role": "contributor"
     }
   ],
   "repositories": [
@@ -64,7 +82,6 @@
       "repoUrl": "https://git.oss.uzinfocom.uz/xinux/xeonitte",
       "repoName": "xeonitte"
     },
-
     {
       "frRepoId": 2,
       "repoUrl": "https://git.oss.uzinfocom.uz/xinux/settings",
@@ -89,6 +106,11 @@
       "frRepoId": 298,
       "repoUrl": "https://git.oss.uzinfocom.uz/uchar/bulbul",
       "repoName": "bulbul"
+    },
+    {
+      "frRepoId": 336,
+      "repoUrl": "https://git.oss.uzinfocom.uz/uchar/mikki-masi",
+      "repoName": "mikki-masi"
     }
   ],
   "repoContributors": [
@@ -100,6 +122,16 @@
     {
       "repoName": "relago-support",
       "username": "xfeusw",
+      "role": "maintainer"
+    },
+        {
+      "repoName": "relago-support",
+      "username": "anixne",
+      "role": "contributor"
+    },
+    {
+      "repoName": "relago-support",
+      "username": "msft",
       "role": "contributor"
     },
     {
@@ -115,6 +147,11 @@
     {
       "repoName": "relago",
       "username": "ezozbek36",
+      "role": "contributor"
+    },
+    {
+      "repoName": "relago",
+      "username": "dyrbk",
       "role": "contributor"
     },
     {
@@ -145,6 +182,16 @@
     {
       "repoName": "kotiba",
       "username": "xfeusw",
+      "role": "maintainer"
+    },
+    {
+      "repoName": "kotiba",
+      "username": "anixne",
+      "role": "contributor"
+    },
+    {
+      "repoName": "kotiba",
+      "username": "msft",
       "role": "contributor"
     },
     {
@@ -155,6 +202,16 @@
     {
       "repoName": "forgejo",
       "username": "xfeusw",
+      "role": "maintainer"
+    },
+    {
+      "repoName": "forgejo",
+      "username": "anixne",
+      "role": "contributor"
+    },
+    {
+      "repoName": "forgejo",
+      "username": "msft",
       "role": "contributor"
     },
     {
@@ -165,12 +222,37 @@
     {
       "repoName": "sygnal",
       "username": "xfeusw",
+      "role": "contributor"
+    },
+    {
+      "repoName": "sygnal",
+      "username": "let_rec",
       "role": "contributor"
     },
     {
       "repoName": "bulbul",
       "username": "xfeusw",
       "role": "maintainer"
+    },
+    {
+      "repoName": "mikki-masi",
+      "username": "lambdajon",
+      "role": "maintainer"
+    },
+    {
+      "repoName": "mikki-masi",
+      "username": "xfeusw",
+      "role": "contributor"
+    },
+    {
+      "repoName": "mikki-masi",
+      "username": "anixne",
+      "role": "contributor"
+    },
+    {
+      "repoName": "mikki-masi",
+      "username": "let_rec",
+      "role": "contributor"
     }
   ]
 }
