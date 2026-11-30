@@ -28,5 +28,5 @@ mkDerivation {
     servant servant-client servant-server text time
   ];
   homepage = "https://github.com/uzinfocom-org/forgejo";
-  license = lib.licenses.bsd3;
+  license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
 }

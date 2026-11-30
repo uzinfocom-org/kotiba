@@ -28,6 +28,6 @@ mkDerivation {
   executableHaskellDepends = [ base ];
   testHaskellDepends = [ base hspec hspec-wai ];
   homepage = "https://kotiba.app.xinux.uz";
-  license = lib.licenses.agpl3Plus;
+  license = lib.meta.getLicenseFromSpdxId "AGPL-3.0-or-later";
   mainProgram = "kotiba";
 }

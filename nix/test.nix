@@ -12,8 +12,7 @@ pkgs.testers.runNixOSTest {
       forgejoUrl = "git.oss.uzinfocom.uz";
 
       orgs.testorg = {
-        webhookSecretFile =
-          "${pkgs.writeText "webhook-secret" "fake-webhook-secret"}";
+        webhookSecretFile = "${pkgs.writeText "webhook-secret" "fake-webhook-secret"}";
         bot = {
           login = "support";
           frId = 8;

@@ -9,5 +9,5 @@ mkDerivation {
   testHaskellDepends = [ base bytestring QuickCheck tasty ];
   homepage = "https://github.com/jappeace/ram";
   description = "memory and related abstraction stuff";
-  license = lib.licenses.bsd3;
+  license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
 }

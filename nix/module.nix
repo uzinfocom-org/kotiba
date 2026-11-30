@@ -1,16 +1,28 @@
 flake:
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  inherit (lib) mkEnableOption mkOption mkIf mkMerge types;
+  inherit (lib)
+    mkEnableOption
+    mkOption
+    mkIf
+    mkMerge
+    types
+    ;
 
   package = flake.packages.${pkgs.stdenv.hostPlatform.system}.default;
   packageName = package.pname;
   cfg = config.services.${packageName};
 
-  caddy =
-    lib.mkIf (cfg.enable && cfg.proxy.enable && cfg.proxy.proxy == "caddy") {
-      services.caddy.virtualHosts = lib.debug.traceIf (isNull cfg.proxy.domain)
-        "proxy.domain can't be null, please specify it properly!" {
+  caddy = lib.mkIf (cfg.enable && cfg.proxy.enable && cfg.proxy.proxy == "caddy") {
+    services.caddy.virtualHosts =
+      lib.debug.traceIf (isNull cfg.proxy.domain)
+        "proxy.domain can't be null, please specify it properly!"
+        {
           "${cfg.proxy.domain}" = {
             serverAliases = cfg.proxy.aliases;
             extraConfig = ''
@@ -18,13 +30,14 @@ let
             '';
           };
         };
-    };
+  };
 
-  nginx =
-    lib.mkIf (cfg.enable && cfg.proxy.enable && cfg.proxy.proxy == "nginx") {
-      services.nginx = {
-        virtualHosts = lib.debug.traceIf (isNull cfg.proxy.domain)
-          "proxy.domain can't be null, please specify it properly!" {
+  nginx = lib.mkIf (cfg.enable && cfg.proxy.enable && cfg.proxy.proxy == "nginx") {
+    services.nginx = {
+      virtualHosts =
+        lib.debug.traceIf (isNull cfg.proxy.domain)
+          "proxy.domain can't be null, please specify it properly!"
+          {
             "${cfg.proxy.domain}" = {
               addSSL = true;
               enableACME = true;
@@ -35,17 +48,19 @@ let
               };
             };
           };
-      };
     };
+  };
 
   postgres = lib.mkIf (cfg.enable && cfg.createDatabaseLocally) {
     services.postgresql = {
       enable = true;
       ensureDatabases = [ cfg.databaseName ];
-      ensureUsers = [{
-        name = cfg.user;
-        ensureDBOwnership = true;
-      }];
+      ensureUsers = [
+        {
+          name = cfg.user;
+          ensureDBOwnership = true;
+        }
+      ];
     };
   };
 
@@ -83,16 +98,15 @@ let
 
         ReadWritePaths = [ cfg.dataDir ];
 
-        ExecStartPre = let
-          preStartFullPrivileges = ''
-            set -o errexit -o pipefail -o nounset
-            ${pkgs.coreutils}/bin/install -d -m 0770 -o ${cfg.user} -g ${cfg.group} ${cfg.dataDir}
+        ExecStartPre =
+          let
+            preStartFullPrivileges = ''
+              set -o errexit -o pipefail -o nounset
+              ${pkgs.coreutils}/bin/install -d -m 0770 -o ${cfg.user} -g ${cfg.group} ${cfg.dataDir}
 
-          '';
-        in "+${
-          pkgs.writeShellScript "${packageName}-pre-start-full-privileges"
-          preStartFullPrivileges
-        }";
+            '';
+          in
+          "+${pkgs.writeShellScript "${packageName}-pre-start-full-privileges" preStartFullPrivileges}";
 
         ExecStart = pkgs.writeShellScript "${packageName}-config" ''
           set -o errexit -o pipefail -o nounset
@@ -119,7 +133,10 @@ let
       requires = [ "postgresql.service" ];
       wants = [ "network-online.target" ];
       wantedBy = [ "multi-user.target" ];
-      restartTriggers = [ cfg.package toml-config ];
+      restartTriggers = [
+        cfg.package
+        toml-config
+      ];
       path = [ cfg.package ];
 
       serviceConfig = {
@@ -133,8 +150,7 @@ let
         SyslogLevel = "debug";
         StandardOutput = "append:/var/log/${packageName}/info.log";
         StandardError = "append:/var/log/${packageName}/error.log";
-        ExecStart =
-          "${lib.getBin package}/bin/${cfg.executableName} -c ${toml-config}";
+        ExecStart = "${lib.getBin package}/bin/${cfg.executableName} -c ${toml-config}";
         ExecReload = "${pkgs.coreutils}/bin/kill -s HUP $MAINPID";
 
         StateDirectory = cfg.user;
@@ -142,9 +158,16 @@ let
         LogsDirectory = packageName;
         LogsDirectoryMode = "0750";
 
-        ReadWritePaths = [ cfg.dataDir "/var/log/${packageName}" ];
+        ReadWritePaths = [
+          cfg.dataDir
+          "/var/log/${packageName}"
+        ];
 
-        CapabilityBoundingSet = [ "AF_NETLINK" "AF_INET" "AF_INET6" ];
+        CapabilityBoundingSet = [
+          "AF_NETLINK"
+          "AF_INET"
+          "AF_INET6"
+        ];
         LockPersonality = true;
         PrivateDevices = true;
         PrivateTmp = true;
@@ -157,15 +180,21 @@ let
         ProtectSystem = "strict";
         ReadOnlyPaths = [ "/" ];
         RemoveIPC = true;
-        RestrictAddressFamilies =
-          [ "AF_NETLINK" "AF_INET" "AF_INET6" "AF_UNIX" ];
+        RestrictAddressFamilies = [
+          "AF_NETLINK"
+          "AF_INET"
+          "AF_INET6"
+          "AF_UNIX"
+        ];
         RestrictRealtime = true;
         RestrictSUIDSGID = true;
         SystemCallArchitectures = "native";
         UMask = "0027";
       };
 
-      unitConfig = { StartLimitIntervalSec = 0; };
+      unitConfig = {
+        StartLimitIntervalSec = 0;
+      };
     };
   };
 
@@ -180,7 +209,12 @@ let
     orgs = lib.mapAttrs (_: o: {
       webhookSecret = o.webhookSecretFile;
       bot = {
-        inherit (o.bot) login frId name email;
+        inherit (o.bot)
+          login
+          frId
+          name
+          email
+          ;
         token = o.bot.tokenFile;
       };
     }) cfg.orgs;
@@ -191,22 +225,25 @@ let
     assertions = [
       {
         assertion = cfg.orgs != { };
-        message =
-          "services.${packageName}.orgs must define at least one organization.";
+        message = "services.${packageName}.orgs must define at least one organization.";
       }
       {
-        assertion = let names = map lib.toLower (lib.attrNames cfg.orgs);
-        in lib.length names == lib.length (lib.unique names);
-        message =
-          "services.${packageName}.orgs has names which differ only in case.";
+        assertion =
+          let
+            names = map lib.toLower (lib.attrNames cfg.orgs);
+          in
+          lib.length names == lib.length (lib.unique names);
+        message = "services.${packageName}.orgs has names which differ only in case.";
       }
     ];
     warnings = [
-      (lib.mkIf (cfg.proxy.enable && cfg.proxy.domain == null)
-        "services.${packageName}.proxy.domain must be set in order to properly generate certificate!")
+      (lib.mkIf (
+        cfg.proxy.enable && cfg.proxy.domain == null
+      ) "services.${packageName}.proxy.domain must be set in order to properly generate certificate!")
     ];
   };
-in {
+in
+{
   options = with lib; {
     services.${packageName} = {
       enable = mkEnableOption ''
@@ -222,8 +259,7 @@ in {
           type = with types; nullOr str;
           default = null;
           example = "kotiba.uz";
-          description =
-            "Domain to use while adding configurations to web proxy server";
+          description = "Domain to use while adding configurations to web proxy server";
         };
 
         aliases = mkOption {
@@ -234,7 +270,12 @@ in {
         };
 
         proxy = mkOption {
-          type = with types; nullOr (enum [ "nginx" "caddy" ]);
+          type =
+            with types;
+            nullOr (enum [
+              "nginx"
+              "caddy"
+            ]);
           default = "caddy";
           description = "Proxy reverse software for hosting website";
         };
@@ -303,10 +344,11 @@ in {
 
       database = mkOption {
         type = types.str;
-        default = if cfg.createDatabaseLocally then
-          "postgresql:///${cfg.databaseName}?host=/run/postgresql&user=${cfg.user}"
-        else
-          "postgresql://postgres:postgres@localhost:5432/kotiba";
+        default =
+          if cfg.createDatabaseLocally then
+            "postgresql:///${cfg.databaseName}?host=/run/postgresql&user=${cfg.user}"
+          else
+            "postgresql://postgres:postgres@localhost:5432/kotiba";
         example = "postgresql://postgres:postgres@localhost:5432/kotiba";
         description = ''
           Database connection URI, used to store BackportRecord and other state.
@@ -350,37 +392,38 @@ in {
           Each org has its own webhook secret and its own bot account. All files
           are read at startup, so they never enter the Nix store.
         '';
-        type = types.attrsOf (types.submodule {
-          options = {
-            webhookSecretFile = mkOption {
-              type = types.str;
-              description =
-                "Path to a file with the HMAC secret of this org's webhook. Must not be empty.";
+        type = types.attrsOf (
+          types.submodule {
+            options = {
+              webhookSecretFile = mkOption {
+                type = types.str;
+                description = "Path to a file with the HMAC secret of this org's webhook. Must not be empty.";
+              };
+              bot = {
+                login = mkOption {
+                  type = types.str;
+                  description = "Forgejo login of the bot.";
+                };
+                frId = mkOption {
+                  type = types.int;
+                  description = "Forgejo user id of the bot.";
+                };
+                tokenFile = mkOption {
+                  type = types.str;
+                  description = "Path to a file with the bot's API token.";
+                };
+                name = mkOption {
+                  type = types.str;
+                  description = "Git author name of the bot.";
+                };
+                email = mkOption {
+                  type = types.str;
+                  description = "Git author email of the bot.";
+                };
+              };
             };
-            bot = {
-              login = mkOption {
-                type = types.str;
-                description = "Forgejo login of the bot.";
-              };
-              frId = mkOption {
-                type = types.int;
-                description = "Forgejo user id of the bot.";
-              };
-              tokenFile = mkOption {
-                type = types.str;
-                description = "Path to a file with the bot's API token.";
-              };
-              name = mkOption {
-                type = types.str;
-                description = "Git author name of the bot.";
-              };
-              email = mkOption {
-                type = types.str;
-                description = "Git author email of the bot.";
-              };
-            };
-          };
-        });
+          }
+        );
       };
 
       seedFile = mkOption {
@@ -409,7 +452,8 @@ in {
       };
 
       bots = mkOption {
-        type = with types;
+        type =
+          with types;
           listOf (submodule {
             options = {
               login = mkOption {
@@ -425,15 +469,23 @@ in {
             };
           });
         default = [ ];
-        example = [{
-          login = "support";
-          frId = 8;
-        }];
+        example = [
+          {
+            login = "support";
+            frId = 8;
+          }
+        ];
         description = ''
           List of bot configurations to generate [[bots]] arrays in TOML.
         '';
       };
     };
   };
-  config = mkMerge [ asserts service caddy nginx postgres ];
+  config = mkMerge [
+    asserts
+    service
+    caddy
+    nginx
+    postgres
+  ];
 }

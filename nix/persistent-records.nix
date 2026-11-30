@@ -19,5 +19,5 @@ mkDerivation {
   ];
   homepage = "https://github.com/lambdajon/persistent-records";
   description = "Generate record types and mappers from Persistent entities";
-  license = lib.licenses.bsd3;
+  license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
 }
