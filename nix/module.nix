@@ -123,7 +123,9 @@ let
     systemd.services.${packageName} = {
       description = "${packageName} — Forgejo webhook bot";
 
-      environment = { };
+      environment = {
+        HOME = cfg.dataDir;
+      };
 
       after = [
         "postgresql.service"
@@ -137,7 +139,11 @@ let
         cfg.package
         toml-config
       ];
-      path = [ cfg.package ];
+      path = [
+        cfg.package
+        pkgs.git
+        pkgs.openssh
+      ];
 
       serviceConfig = {
         User = cfg.user;
