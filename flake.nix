@@ -47,12 +47,51 @@
           hl = pkgs.haskell.lib;
 
           pinned = {
-            ram = null;
+            aeson = null;
             algebraic-graphs = "0.8";
+            containers = "0.7";
+            # warp 3.4.22's stack, nixpkgs has APIs too old for it.
+            network = "3.2.16.0";
+            time-manager = "0.5.2";
+            http2 = "5.4.14";
+            http-semantics = "0.4.2";
+            recv = "0.1.3";
+            auto-update = "0.2.8";
+            simple-sendfile = "0.2.33";
+            http-date = "0.0.13";
+            network-byte-order = "0.1.10";
+            crypton = null;
+            crypton-x509 = null;
+            crypton-x509-store = null;
+            crypton-x509-system = null;
+            crypton-x509-validation = null;
+            crypton-connection = null;
+            persistent = null;
+            postgresql-simple = null;
+            postgresql-simple-interval = null;
+            persistent-postgresql = null;
+            random = null;
+            resource-pool = null;
+            esqueleto = "3.6.0.3";
+            hpke = null;
+            hspec = null;
+            named = null;
+            hspec-wai = null;
+            http-api-data = "0.7";
+            http-client-tls = "0.4.0";
+            http-types = "0.12.6";
+            generic-lens = null;
+            ram = null;
             skeletest = "0.4.3";
+            tls = null;
+            wai = null;
+            warp = null;
           };
 
           jailbreaks = [
+            "aeson-pretty"
+            "attoparsec-aeson"
+            "deriving-aeson"
             "binary-instances"
             "brick"
             "cabal-install-parsers"
@@ -62,22 +101,18 @@
             "dec"
             "dependent-map"
             "enummapset"
-            "esqueleto"
-            "generic-lens"
             "ghc-lib-parser"
             "ghc-trace-events"
             "hie-compat"
-            "http-api-data"
             "lukko"
+            "lens-aeson"
             "monads-tf"
-            "named"
             "options"
             "optparse-generic"
             "ordered-containers"
             "patience"
-            "persistent"
-            "postgresql-simple"
             "rebase"
+            "recover-rtti"
             "servant"
             "servant-client"
             "servant-client-core"
