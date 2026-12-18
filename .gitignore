@@ -1,6 +1,7 @@
 .ghc.environment.*
 result
 result-*
+.secret
 data/
 dist
 dist-*

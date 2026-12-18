@@ -154,8 +154,8 @@ let
         RestartMaxDelaySec = "5min";
         RestartPreventExitStatus = "78";
         SyslogLevel = "debug";
-        StandardOutput = "append:/var/log/${packageName}/info.log";
-        StandardError = "append:/var/log/${packageName}/error.log";
+        # StandardOutput = "append:/var/log/${packageName}/info.log";
+        # StandardError = "append:/var/log/${packageName}/error.log";
         ExecStart = "${lib.getBin package}/bin/${cfg.executableName} -c ${toml-config}";
         ExecReload = "${pkgs.coreutils}/bin/kill -s HUP $MAINPID";
 
